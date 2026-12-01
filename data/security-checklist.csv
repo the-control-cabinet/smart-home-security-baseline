@@ -14,3 +14,7 @@ Publishing,True PDF redaction,Done
 Publishing,Personal cloud vendors anonymised,Done
 Publishing,Security logic withheld,Done
 Publishing,Periodic live audit,Done
+Life safety,Alarms reach the phone by two independent paths (local + cloud),Done
+Life safety,Per-path offline alerts for life-safety devices,Done
+Life safety,End-to-end test with the device's physical test button,Done
+Life safety,Device end-of-life dates tracked,Done

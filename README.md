@@ -12,6 +12,7 @@
 > - **Credentials and transport:** encrypted device APIs, secrets kept out of configs, credential rotation.
 > - **Least privilege:** read-only by default, with write access tiered by risk.
 > - **Radio links:** the transmit side of a plant radio gateway was **audited before it was allowed to send**.
+> - **Life-safety alarms:** two independent paths to the phone (local and cloud), each monitored, each proven with the device's own test button ([doc 01](docs/01-life-safety-alarm-paths.md), 1 Dec 2026).
 > - **Public documentation:** a privacy review led to anonymised commit identity, stripped image metadata, true PDF redaction, vendor names withheld for personal cloud accounts, and security logic not published.
 
 **Portfolio position:** Management level · OT/BMS cyber security. Related: [HA integration schedule](https://github.com/the-control-cabinet/home-assistant-integration-schedule) (write-access tiers) · [Evohome RAMSES-II](https://github.com/the-control-cabinet/evohome-heating-controls-ramses-integration) (transmit audit)
