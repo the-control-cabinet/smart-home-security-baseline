@@ -12,7 +12,7 @@
 > - **Credentials and transport:** encrypted device APIs, secrets kept out of configs, credential rotation.
 > - **Least privilege:** read-only by default, with write access tiered by risk.
 > - **Radio links:** the transmit side of a plant radio gateway was **audited before it was allowed to send**.
-> - **Life-safety alarms:** two independent paths to the phone (local and cloud), each monitored, each proven with the device's own test button ([doc 01](docs/01-life-safety-alarm-paths.md), 1 Dec 2026).
+> - **Life-safety alarms:** two independent paths to the phone (local and cloud), each monitored, each proven with the device's own test button ([doc 01](docs/01-life-safety-alarm-paths.md), 1 Dec 2026). Open: one smoke/CO alarm dropping off Wi-Fi again (2 Dec), and whether the two alarm brands' wired interconnects are compatible (electrician).
 > - **Public documentation:** a privacy review led to anonymised commit identity, stripped image metadata, true PDF redaction, vendor names withheld for personal cloud accounts, and security logic not published.
 
 **Portfolio position:** Management level · OT/BMS cyber security. Related: [HA integration schedule](https://github.com/the-control-cabinet/home-assistant-integration-schedule) (write-access tiers) · [Evohome RAMSES-II](https://github.com/the-control-cabinet/evohome-heating-controls-ramses-integration) (transmit audit)
@@ -40,7 +40,7 @@
 
 ### Devices
 - [x] ESPHome native API **encryption** on every board.
-- [x] Fallback hotspots protected by a strong password held as a secret; fallback SSIDs are **kept out of the published configs**.
+- [x] Fallback hotspots protected by a strong password held as a secret; fallback SSIDs are **kept out of the published configs**. One shared fallback secret across the fleet: accepted because the hotspot is local-only and appears only when a board loses Wi-Fi.
 - [x] Static DHCP reservations for locally integrated LAN devices (stability, and an audit of what's on the network).
 
 ### Credentials
@@ -60,7 +60,8 @@
 - [x] **PDF redaction removes the text itself** (not just a box over it); metadata cleared; internal streams checked.
 - [x] **Vendor names withheld** for cloud services tied to personal accounts (reduces targeted phishing).
 - [x] **Security-system logic not published** (alarm, locks, cameras, entrances).
-- [x] No IPs, MACs, device IDs (masked), Wi-Fi names, keys, or personal or location names.
+- [x] No IPs, MACs, Wi-Fi names, keys, meter or supply-point numbers, or personal or location names (a gas meter's supply-point number found in an entity ID was removed from the repository history, Dec 2026).
+- [x] Radio device IDs: masked in the Evohome repo for readability only. RAMSES-II has no authentication, so an address is useful only to someone within radio range, who can hear it anyway; risks that need physical proximity are accepted.
 - [x] A periodic **live audit** of all repos (history, content, images, links).
 
 ## 3. The publishing review: what was found and fixed
